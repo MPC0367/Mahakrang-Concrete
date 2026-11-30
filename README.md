@@ -82,6 +82,13 @@ says a visitor reached for a way to get in touch, never that a call or an order 
 policy say so, and the answer's version is 2, so everyone is asked once more. `contact_handoff` is a key event in the
 property, so Reports → Engagement → Key events shows the rate. Made here by hand, not in mahakrang-v2.
 
+Since 30 Nov 2026 (branch `ga-address-2026-11-30`) the address, referrer and, on an address with a query, the title reach
+Google through `gtag('set', …)` before `config`. Given in `config` alone, Google's tag sent the browser's whole address
+(the search page's `?q=` words included) and, in Chromium, the whole referring address, and the search page writes the
+words into its title ("Results for …"); now Google gets the address without its query, of a referrer only its site, and on
+a query page the title the page was built with (`og:title`). Checked against the live pages in Chromium and WebKit.
+Made here by hand, not in mahakrang-v2.
+
 Since 20 Nov 2026 (branch `home-art-2026-11-20`) the home page tells a story under the four cards, which stay first:
 six chapters (`.hm-ed` in `index.html` and `en/index.html`, styles "the home page story under the four cards" and the
 "motion" block in `assets/site.css`, a small inline script at the end of the block): 01 a manifesto on warm paper with
