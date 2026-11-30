@@ -70,7 +70,11 @@ function pageFacts() {
       else if (/^https?:$/.test(r.protocol)) referrer = r.origin + '/';
     }
   } catch (e) { /* an unreadable referrer is left out */ }
-  return { location: location.origin + location.pathname, referrer };
+  /* an address with a query (the search pages' ?q=) can carry what someone typed, and the search page writes it into
+     its title too ("Results for …"): there Google is told the title the page was built with (og:title) */
+  let title = '';
+  if (location.search) { const m = document.querySelector('meta[property="og:title"]'); title = (m && m.getAttribute('content')) || ''; }
+  return { location: location.origin + location.pathname, referrer, title };
 }
 
 /* ---- Google Analytics ---- */
@@ -90,6 +94,10 @@ function startGA(facts) {
   /* the cookies' lifetime for the whole tag, set before config: given in the config call alone, Google's tag kept its
      own two-year default on O2's site (found live, 16 Nov 2026) */
   gtag('set', { cookie_expires: CONSENT_DAYS * 86400, cookie_flags: 'SameSite=Lax;Secure', cookie_update: true });
+  /* the address and referrer for every hit, set the same way: given in the config call alone, Google's tag sent the
+     browser's whole address (search words included) and, in Chromium, the whole referring address (found live,
+     30 Nov 2026) */
+  gtag('set', Object.assign({ page_location: facts.location, page_referrer: facts.referrer }, facts.title ? { page_title: facts.title } : {}));
   gtag('js', new Date());
   const cfg = { page_location: facts.location, allow_google_signals: false, allow_ad_personalization_signals: false,
     cookie_expires: CONSENT_DAYS * 86400, cookie_flags: 'SameSite=Lax;Secure' };
