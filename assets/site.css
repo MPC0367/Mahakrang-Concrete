@@ -4672,3 +4672,64 @@ html[lang="th"] body.lab-page .lab-fmats__h:not(:lang(en)) { font-size: 14px; }
 .pg-loc__km { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.1rem, 1rem + .5vw, 1.4rem); line-height: 1.35; color: var(--ink); max-width: 30ch; }
 .pg-loc__priv { font-size: 12.5px; line-height: 1.5; color: var(--grey); max-width: 40ch; }
 @media (min-width: 900px) and (max-width: 1199px) { .hp-hero__panel { --hp-c: 57%; } }
+
+/* ---------------------------------------------------------------- the client's home page details (17 Dec 2026)
+   Mahakrang's own "Home page detail" (Drive, 14 Dec 2026), followed as they marked it: the chapters' big numerals and small
+   labels are crossed out, so each chapter opens on its hairline alone; the straplines down the side and the captions
+   under the photographs are struck out; their words, photographs and links are in the pages. */
+.hm-ed__head { min-height: 1px; }
+/* 01: their sentence where the three words were */
+.hm-ed__lede { font-family: var(--f-display); font-weight: 400; font-size: clamp(18px, 1rem + .8vw, 26px); line-height: 1.6; color: var(--ink-2); max-width: 34em; }
+/* 02: their photograph of the silos and a mixer is upright, so it sits narrower beside the words */
+@media (min-width: 768px) { .hm-ed__fig--two { max-width: 520px; } }
+/* 05: their drawing of the crew beside the heading, on the chapter's white */
+.hm-ed__crew { margin: 0; justify-self: end; width: min(46vw, 230px); }
+.hm-ed__crew img { display: block; width: 100%; height: auto; }
+/* 06: their block: the line, "call us" and both numbers as buttons, the address, the other three ways */
+.hm-ed__callk { margin-top: 22px; font-family: var(--f-display); font-weight: 600; font-size: 12px; line-height: 1.5; letter-spacing: .14em; text-transform: uppercase; color: #A9A9AE; }
+.hm-ed__callk:lang(th) { letter-spacing: 0; font-size: 14px; }
+.hm-ed__calls { display: grid; gap: 12px; margin-top: 10px; }
+.hm-ed__calls .hm-ed__call { margin-top: 0; width: 100%; justify-content: center; }
+.hm-ed__ch--six .hm-ed__addr { margin-top: 22px; }
+.hm-ed__ch--six .hm-ed__ways { margin-top: clamp(28px, 3vw, 40px); }
+.hm-ed__ch--six .hm-ed__wayl { display: flex; flex-wrap: wrap; gap: 14px 28px; }
+.hm-ed__ch--six .hm-ed__way { flex: 1 1 auto; }
+/* Thai is never letter-spaced (the labels above the address and the other ways were) */
+.hm-ed__addrk:lang(th), .hm-ed__waysk:lang(th), .hm-ed__wayk:lang(th) { letter-spacing: 0; font-size: 14px; }
+@media (min-width: 1100px) {
+  .hm-ed__ch--one .hm-ed__lede { grid-column: 1 / 9; grid-row: 3; align-self: end; margin-bottom: 38px; }
+  .hm-ed__fig--two { grid-column: 1 / 6; max-width: none; }
+  .hm-ed__ch--two .hm-ed__copy { grid-column: 7 / 12; }
+  .hm-ed__ch--five .hm-ed__head { grid-row: 1; }
+  .hm-ed__crew { grid-column: 9 / -1; grid-row: 2; align-self: end; justify-self: center; width: min(100%, 320px); }
+  .hm-ed__copy--five { grid-row: 2; align-self: end; }
+  .hm-ed__fig--six { grid-column: 1 / 7; }
+  .hm-ed__ch--six .hm-ed__copy { grid-column: 8 / -1; align-self: center; padding-bottom: 0; }
+}
+
+/* FastSetting: the chart's reading beside it, in the room that was empty (the owner chose it, 17 Dec 2026); every
+   figure is read off the client's chart */
+.hp-read { grid-column: 1 / -1; padding-top: 16px; border-top: 1px solid rgba(16,16,16,.16); margin-top: clamp(14px, 2vw, 22px); }
+.hp-read__big { display: flex; align-items: baseline; gap: 8px; font-family: var(--f-display); font-weight: 800; line-height: .9; color: var(--red); }
+.hp-read__n { font-size: clamp(56px, 6.4vw, 104px); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.hp-read__u { font-size: clamp(18px, 1.6vw, 26px); font-weight: 700; letter-spacing: 0; color: var(--ink); }
+.hp-read__l { margin-top: 10px; font-family: var(--f-display); font-weight: 600; font-size: clamp(17px, 1rem + .4vw, 21px); line-height: 1.4; color: var(--ink); max-width: 22em; }
+.hp-read__rows { margin: 18px 0 0; display: grid; }
+.hp-read__row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 10px 0; border-top: 1px solid rgba(16,16,16,.12); }
+.hp-read__row dt { font-size: 15px; color: var(--grey); }
+.hp-read__row dd { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: 17px; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hp-read__row:last-child dd { color: var(--red); }
+.hp-read__src { margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--grey); }
+@media (min-width: 900px) {
+  .hp-gal__grid--film .hp-read { grid-column: 2; grid-row: 2; justify-self: end; align-self: end; margin-top: 0;
+    width: calc(100% - min(94%, var(--ph) * 1.16) - clamp(24px, 3vw, 48px)); max-width: 420px; padding-top: 12px; }
+  /* never taller than the chart beside it: its sizes follow the chart's height */
+  .hp-gal__grid--film .hp-read__n { font-size: clamp(46px, calc(var(--ph) * .27), 104px); }
+  .hp-gal__grid--film .hp-read__l { margin-top: 6px; font-size: clamp(15px, calc(var(--ph) * .05), 21px); }
+  .hp-gal__grid--film .hp-read__rows { margin-top: clamp(8px, calc(var(--ph) * .04), 18px); }
+  .hp-gal__grid--film .hp-read__row { padding: clamp(5px, calc(var(--ph) * .022), 10px) 0; }
+  .hp-gal__grid--film .hp-read__row dd { font-size: clamp(15px, calc(var(--ph) * .045), 17px); }
+}
+@media (min-width: 900px) and (max-width: 1279px) { .hp-gal__grid--film .hp-read__src { display: none; } }
+html.hp-js .hp-gal .hp-read { opacity: 0; transform: translateY(14px); transition: opacity 700ms var(--ease) 560ms, transform 900ms var(--ease) 560ms; }
+html.hp-js .hp-gal.is-in .hp-read { opacity: 1; transform: none; }
