@@ -86,6 +86,20 @@ the English and the English lines under the Thai points are O2's. Styles "the Hi
 `assets/site.css`; a line in each page's head sets `hp-js` only when motion is welcome, one at the end of `<main>` lets
 the hero settle as the logo opening lifts and the rest rise once in view. The pages were written from the Micropile
 page's shell. Made here by hand, not in mahakrang-v2: add them there, or a rebuild drops them.
+Since 17 Dec 2026 (branch `site-chrome-2026-12-17`), on the owner's word: no truck loading animation between pages
+(its markup, script and styles are gone from all 78 pages); the MHK LAB pages carry the site's Thai wordmark in the
+header like every other page (the red "MHK | MAHAKRANG CONCRETE" lockup was the wrong logo); MHK LAB and its three batch
+pages are set as the home page story is (hairlines in place of cards, square photographs, labels with a small square
+in place of rounded pills, large numerals, text tabs with the header's red underline; every sample record still says
+"Sample data"), CSS only over the same markup, styles "MHK LAB in the site's own language" in `assets/site.css`. The
+contact pages' map (`/contact/`, `/contact/from-order/`, + `/en/`) is drawn in Mahakrang's colours as Burger Bro's
+is: `js/map.js` loads MapLibre (cdnjs, pinned by integrity) and OpenFreeMap's open map, repainted white, grey, ink and
+red, the plant as the red wordmark tile; "How far is the plant from me?" asks the browser for the visitor's location
+only on a press (or reuses an earlier yes), shows the straight-line distance, a dashed red line and the visitor's
+dot; the location stays in the browser. Google's own map stays in the page and returns by itself when MapLibre, the
+tiles or WebGL fail, and without JavaScript; the page's security policy names cdnjs, tiles.openfreemap.org and
+blob: workers. mahakrang-v2 on the other computer still draws the truck, the lab lockup, the old lab look and
+Google's map: carry these there, or a rebuild brings them back.
 Since 22 Nov 2026 (branch `cards-broken-grid-2026-11-22`) from 768px the four cards are laid out like the story under
 them: the page's own margins, two large and two smaller photographs whose tops step (01 high, 02 low, 03 low, 04 high),
 each card's number as a huge numeral standing on its photo (it rises out of the photo's edge once, after the logo
