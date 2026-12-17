@@ -4295,7 +4295,13 @@ html.mk-intro-fast .mk-intro { opacity: 0; transition: opacity 180ms; }
    and two films, with the words on the layouts. Their note: the layouts are rough references for the arrangement, the
    mood and tone should follow the website. Hand-made here, not in mahakrang-v2. One set of parts for all four pages:
    a red slanted panel beside the photograph (on phones a red wash over it), the title block, four points, the photo
-   gallery, and the "suitable for" panel. Motion only under html.hp-js (set in the head when motion is welcome). */
+   gallery, and the "suitable for" panel. Motion only under html.hp-js (set in the head when motion is welcome).
+   The owner then asked for each product page to follow its layout closely and for the gallery to be "more artsy …
+   inspiration from the home page that has the images staggered": from 900px the gallery takes the home page's four
+   cards' moves (pictures whose tops step, each picture's number standing on its top edge, the red-square label opposite).
+   FastSetting 24H's name is set in Instrument Serif (OFL, assets/fonts/), as on the client's layout and film. */
+@font-face { font-family: "Instrument Serif"; src: url("/assets/fonts/instrument-serif.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+.hp { --f-serif: "Instrument Serif", "Times New Roman", serif; }
 .hp { padding-bottom: clamp(24px, 4vw, 64px); }
 .hp-hero { position: relative; isolation: isolate; overflow: hidden; color: #fff; background: var(--red-dk);
   min-height: clamp(300px, 78vw, 380px); display: flex; align-items: center; }
@@ -4313,6 +4319,8 @@ html.mk-intro-fast .mk-intro { opacity: 0; transition: opacity 180ms; }
 .hp-hero__th::before { content: ""; position: absolute; left: 0; top: 0; width: 44px; height: 3px; border-radius: 2px; background: #fff; }
 .hp-hero__foot { margin-top: clamp(18px, 4vw, 40px); font-family: var(--f-display); font-weight: 500; font-size: clamp(15px, 3.8vw, 20px); line-height: 1.4; color: rgba(255,255,255,.94); }
 .hp-hero--cat .hp-hero__t { font-size: clamp(28px, 8.4vw, 52px); }
+.hp-hero__t.hp-serif { display: table; font-family: var(--f-serif); font-weight: 400; text-transform: none; letter-spacing: -.005em; line-height: .86; font-size: clamp(54px, 15.5vw, 74px); }
+.hp-hero__l--sm { font-size: .44em; line-height: 1; text-align: right; }
 .hp-hero--cat .hp-hero__th { font-size: clamp(19px, 5.2vw, 26px); }
 @media (min-width: 900px) {
   .hp-hero { min-height: clamp(380px, 34vw, 520px); }
@@ -4325,6 +4333,7 @@ html.mk-intro-fast .mk-intro { opacity: 0; transition: opacity 180ms; }
   .hp-hero__th { margin-top: 22px; padding-top: 22px; font-size: clamp(20px, 1.7vw, 28px); }
   .hp-hero__th::before { width: 56px; height: 4px; }
   .hp-hero--cat .hp-hero__t { font-size: clamp(46px, 5vw, 76px); }
+  .hp-hero__t.hp-serif { font-size: clamp(76px, 7.4vw, 116px); }
   .hp-hero--cat .hp-hero__th { font-size: clamp(22px, 2vw, 32px); }
 }
 
@@ -4340,6 +4349,9 @@ html.mk-intro-fast .mk-intro { opacity: 0; transition: opacity 180ms; }
 .hp-intro--pd { display: grid; gap: 18px; }
 .hp-intro--pd .hp-intro__t { font-weight: 800; text-transform: uppercase; font-size: clamp(30px, 8.2vw, 52px); line-height: .98; letter-spacing: -.01em; }
 .hp-intro--pd .hp-intro__t::after { content: none; }
+.hp-intro--pd .hp-intro__t.hp-serif { font-family: var(--f-serif); font-weight: 400; text-transform: none; letter-spacing: -.005em; line-height: .92; font-size: clamp(50px, 13vw, 84px); }
+.hp-t-sm { font-size: .54em; letter-spacing: 0; }
+.hp--pd .cc-pd__crumbs li[aria-current] { text-transform: uppercase; }
 .hp-intro__sub { margin-top: 10px; font-family: var(--f-display); font-weight: 600; font-size: clamp(18px, 4.8vw, 24px); line-height: 1.32; color: var(--red); }
 .hp-intro__side { border-left: 3px solid var(--red); padding-left: clamp(16px, 2vw, 32px); }
 .hp-intro__side .hp-intro__b { margin-top: 0; font-size: var(--fs-body); }
@@ -4352,9 +4364,9 @@ html.mk-intro-fast .mk-intro { opacity: 0; transition: opacity 180ms; }
 .hp-feats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; margin-top: clamp(28px, 4vw, 48px);
   padding-block: clamp(24px, 3vw, 36px); border-block: 1px solid var(--line); }
 .hp-feat { min-width: 0; display: grid; justify-items: center; align-content: start; gap: 4px; text-align: center; padding-inline: 4px; }
-.hp-feat__i { width: 40px; height: 40px; color: var(--red); margin-bottom: 8px; }
-.hp-feat__t { font-family: var(--f-display); font-weight: 600; font-size: clamp(16px, .9rem + .35vw, 20px); line-height: 1.3; color: var(--ink); }
-.hp-feat__en { font-size: 13px; line-height: 1.4; color: var(--grey); }
+.hp-feat__i { width: 40px; height: 40px; color: var(--ink); margin-bottom: 8px; }
+.hp-feat__t { font-family: var(--f-display); font-weight: 700; font-size: clamp(16px, .9rem + .35vw, 20px); line-height: 1.3; color: var(--ink); }
+.hp-feat__en { font-size: 14px; line-height: 1.4; color: var(--ink-2); }
 @media (min-width: 900px) {
   .hp-feats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
   .hp-feat { padding-inline: clamp(12px, 2vw, 32px); }
@@ -4365,9 +4377,13 @@ html.mk-intro-fast .mk-intro { opacity: 0; transition: opacity 180ms; }
 .hp-sech { font-family: var(--f-display); font-weight: 700; font-size: var(--fs-h2); line-height: var(--lh-heading); color: var(--ink); }
 .hp-sech::before { content: ""; display: block; width: 56px; height: 5px; margin-bottom: 14px; border-radius: 2px; background: var(--red); }
 
-/* the gallery: four photographs, or a film beside two */
+/* the gallery: four photographs, or a film beside two. Each picture sits in a cell (.hp-cell) that also holds its
+   number and label; on phones those stay hidden and the pictures form a plain grid. */
 .hp-gal { margin-top: clamp(36px, 5vw, 64px); }
 .hp-gal__grid { display: grid; gap: clamp(10px, 1.4vw, 18px); margin-top: clamp(18px, 2.4vw, 28px); }
+.hp-sech.vh + .hp-gal__grid { margin-top: 0; }
+.hp-cell { position: relative; isolation: isolate; min-width: 0; }
+.hp-num, .hp-tag { display: none; }
 .hp-gal__grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .hp-gal__it { position: relative; min-width: 0; border-radius: var(--r-card); overflow: hidden; background: var(--panel); }
 .hp-gal__grid--4 .hp-gal__it { aspect-ratio: 4 / 3; }
@@ -4376,16 +4392,50 @@ html.mk-intro-fast .mk-intro { opacity: 0; transition: opacity 180ms; }
 .hp-gal__img { object-fit: cover; object-position: var(--hp-pos, 50% 50%); transition: transform 900ms var(--ease); }
 .hp-gal__a:hover .hp-gal__img { transform: scale(1.04); }
 .hp-gal__a:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }
-.hp-gal__it--fit { background: #1b1b1d; }
+.hp-gal__it--fit { background: #1d1d1d linear-gradient(#191919, #1d1d1d 30%, #1f1f1f 55%, #1d1d1d 80%, #1a1a1a); }
 .hp-gal__it--fit .hp-gal__img { object-fit: contain; }
 .hp-gal__grid--film { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); }
-.hp-gal__grid--film .hp-gal__a { position: absolute; inset: 0; } /* the photos take the film's height, not their own */
-.hp-film { grid-row: 1 / span 2; position: relative; min-width: 0; aspect-ratio: 9 / 16; border-radius: var(--r-card); overflow: hidden; background: #111; }
+.hp-cell--film { grid-row: 1 / span 2; }
+.hp-gal__grid--film .hp-cell:not(.hp-cell--film) .hp-gal__it { position: absolute; inset: 0; } /* the photos take the film's height */
+.hp-film { position: relative; min-width: 0; aspect-ratio: 9 / 16; border-radius: var(--r-card); overflow: hidden; background: #111; }
 .hp-film__v { display: block; width: 100%; height: 100%; object-fit: cover; background: #111; }
 @media (min-width: 768px) { .hp-gal__grid--4 .hp-gal__it { aspect-ratio: 16 / 10; } }
+
+/* from 900px: the home page's broken grid. A white strip above each picture holds its number (the story's numeral, a
+   size smaller) and, on the other side, its label with the red square; the pictures' tops step. Post-Tension: a
+   pinwheel of two large and two smaller photographs (01 high, 02 low, then 03 low, 04 high), as the home page's cards.
+   Steel Fiber and FastSetting: the client's arrangement (the film on the left, two pictures stacked on the right),
+   the right column a step lower and its two pictures set off from each other. */
 @media (min-width: 900px) {
-  .hp-gal__grid--film { --hp-h: clamp(440px, 42vw, 620px); grid-template-columns: calc(var(--hp-h) * 9 / 16) minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: var(--hp-h); }
-  .hp-film { grid-row: auto; aspect-ratio: auto; }
+  .hp-gal__grid { --num: clamp(54px, 5.6vw, 92px); --lift: clamp(8px, .8vw, 14px); --strip: calc(var(--num) * .74 + var(--lift));
+    column-gap: clamp(14px, 1.9vw, 30px); row-gap: 0; }
+  .hp-cell { padding-top: var(--strip); }
+  .hp-num { display: block; position: absolute; z-index: -1; left: 0; bottom: calc(100% - var(--strip) + var(--lift) * .5); margin-left: -.04em;
+    font-family: var(--f-display); font-weight: 800; font-size: var(--num); line-height: .78; letter-spacing: -.045em; color: var(--ink);
+    transition: color 220ms var(--ease); }
+  .hp-tag { display: block; position: absolute; right: 0; bottom: calc(100% - var(--strip) + var(--lift) + 2px); max-width: 64%;
+    font-family: var(--f-display); font-weight: 600; font-size: clamp(10.5px, .82vw, 12px); line-height: 1.5; letter-spacing: .16em;
+    text-transform: uppercase; text-align: right; white-space: nowrap; color: var(--ink); }
+  .hp-tag::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 10px; vertical-align: 1px; background: var(--red); }
+  .hp-cell--r .hp-num { left: auto; right: 0; margin: 0 -.04em 0 0; }
+  .hp-cell--r .hp-tag { right: auto; left: 0; text-align: left; }
+  .hp-cell:hover .hp-num { color: var(--red); }
+
+  .hp-gal__grid--4 { container-type: inline-size; grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: clamp(28px, 3.4vw, 56px); }
+  .hp-gal__grid--4 .hp-gal__it { aspect-ratio: auto; height: var(--ph); }
+  .hp-gal__grid--4 .hp-cell:nth-child(1) { grid-column: 1 / 8; grid-row: 1; align-self: start; --ph: 37cqw; }
+  .hp-gal__grid--4 .hp-cell:nth-child(2) { grid-column: 8 / 13; grid-row: 1; align-self: end; --ph: 28cqw; }
+  .hp-gal__grid--4 .hp-cell:nth-child(3) { grid-column: 1 / 6; grid-row: 2; align-self: end; --ph: 26cqw; }
+  .hp-gal__grid--4 .hp-cell:nth-child(4) { grid-column: 6 / 13; grid-row: 2; align-self: end; --ph: 35cqw; }
+
+  .hp-gal__grid--film { --hp-h: clamp(520px, 47vw, 700px); --step: clamp(28px, 3.4vw, 56px);
+    --ph: calc((var(--hp-h) - var(--step) - var(--strip)) / 2);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto auto; align-items: start; }
+  .hp-gal__grid--film .hp-cell--film { grid-column: 1; grid-row: 1 / span 2; }
+  .hp-gal__grid--film .hp-film { aspect-ratio: auto; height: var(--hp-h); }
+  .hp-gal__grid--film .hp-cell:nth-child(2) { grid-column: 2; grid-row: 1; width: 86%; justify-self: end; margin-top: var(--step); }
+  .hp-gal__grid--film .hp-cell:nth-child(3) { grid-column: 2; grid-row: 2; width: 94%; justify-self: start; }
+  .hp-gal__grid--film .hp-cell:not(.hp-cell--film) .hp-gal__it { position: relative; inset: auto; height: var(--ph); }
 }
 
 /* suitable for */
@@ -4396,6 +4446,7 @@ html.mk-intro-fast .mk-intro { opacity: 0; transition: opacity 180ms; }
 .hp-use__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
 .hp-use__it { display: flex; align-items: center; gap: 12px; min-width: 0; font-size: 15px; line-height: 1.4; color: var(--ink); font-weight: 500; }
 .hp-use__i { flex: none; width: 38px; height: 38px; color: var(--ink); }
+.hp-use--stack .hp-use__it { flex-direction: column; justify-content: flex-start; text-align: center; gap: 8px; }
 @media (min-width: 900px) {
   .hp-use { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: clamp(24px, 3vw, 48px); }
   .hp-use__list { display: flex; flex-wrap: wrap; gap: 0; }
@@ -4440,4 +4491,9 @@ html.hp-js .hp-feats[data-hp] { transform: none; }
 html.hp-js .hp-feats[data-hp] .hp-feat { opacity: 0; transform: translateY(18px); transition: opacity 600ms var(--ease), transform 800ms var(--ease); transition-delay: calc(var(--k, 0) * 90ms + 80ms); }
 html.hp-js .hp-feats[data-hp].is-in .hp-feat { opacity: 1; transform: none; }
 .hp-feat:nth-child(2), .hp-use__it:nth-child(2) { --k: 1; } .hp-feat:nth-child(3), .hp-use__it:nth-child(3) { --k: 2; } .hp-feat:nth-child(4), .hp-use__it:nth-child(4) { --k: 3; }
-.hp-hero__t.hp-case, .hp-intro__t.hp-case { text-transform: none; letter-spacing: -.02em; }
+html.hp-js .hp-gal[data-hp] { transform: none; }
+html.hp-js .hp-gal .hp-gal__it, html.hp-js .hp-gal .hp-film { clip-path: inset(100% 0 0 0 round var(--r-card)); transition: clip-path 1100ms cubic-bezier(.22,.61,.36,1) var(--d, 0ms); }
+html.hp-js .hp-gal.is-in .hp-gal__it, html.hp-js .hp-gal.is-in .hp-film { clip-path: inset(0 0 0 0 round var(--r-card)); }
+html.hp-js .hp-gal .hp-num { clip-path: inset(-20% -8% 100% -8%); }
+html.hp-js .hp-gal.is-in .hp-num { animation: hm-num 1100ms cubic-bezier(.22,.61,.36,1) calc(var(--d, 0ms) + 160ms) both; }
+.hp-cell:nth-child(2) { --d: 140ms; } .hp-cell:nth-child(3) { --d: 280ms; } .hp-cell:nth-child(4) { --d: 420ms; }

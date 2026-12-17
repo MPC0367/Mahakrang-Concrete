@@ -63,10 +63,18 @@ sent through the owner; originals in the client's documents folder, never here; 
 arrangement, the mood and tone follow this site): `/concrete/high-performance/` (the range: hero, title block, three
 product rows), `/concrete/post-tension/`, `/concrete/steel-fiber/` and `/concrete/fast-setting/` (FastSetting 24H, which
 replaced the sample-data Fast Setting page at the same address), each with English. Every product page: red slanted
-panel beside the photograph (a red wash on phones), the title with its Thai line and the client's paragraph, call and
-calculator buttons, four points, "ภาพรายละเอียดและการใช้งาน" (four photos, or the client's film beside two photos;
-films H.264 720p in `media/high-performance/`, load only on play; photos open in the viewer), "เหมาะสำหรับงาน" and a
-link back to the range. The Thai is the client's (its unreadable parts in the layouts rebuilt from the readable ones);
+panel beside the photograph (a red wash on phones), the title with its Thai line beside the client's paragraph,
+four points ((English) in brackets on Steel Fiber and FastSetting), the gallery (four photos, or the client's film beside
+two pictures; films H.264 720p in `media/high-performance/`, load only on play; photos open in the viewer),
+"เหมาะสำหรับงาน" in one row, and a link back to the range. The owner then asked for each product page to follow its
+layout closely (no call or calculator buttons on the product pages; FastSetting 24H's name in Instrument Serif,
+`assets/fonts/`, OFL; the Steel Fiber hero is their fibres on a dark ground and FastSetting's gallery holds the stamped
+test cubes, both pictures from their layouts made by Codex) and for the gallery to be "more artsy" like the home page:
+from 900px each picture's number stands on its top edge with a red-square label opposite and the tops step
+(Post-Tension a pinwheel as the home page's cards; the other two the client's film-beside-two arrangement, staggered).
+Every photograph was enhanced by Codex (image generation, told to keep each picture as it is: sharper, cleaner, no
+added or removed detail, text and numbers unchanged) and checked against its original by eye; the originals and the
+enhanced files are in the client's documents folder. The Thai is the client's (its unreadable parts in the layouts rebuilt from the readable ones);
 the English and the English lines under the Thai points are O2's. Styles "the High Performance Concrete pages" in
 `assets/site.css`; a line in each page's head sets `hp-js` only when motion is welcome, one at the end of `<main>` lets
 the hero settle as the logo opening lifts and the rest rise once in view. The pages were written from the Micropile
