@@ -100,6 +100,10 @@ dot; the location stays in the browser. Google's own map stays in the page and r
 tiles or WebGL fail, and without JavaScript; the page's security policy names cdnjs, tiles.openfreemap.org and
 blob: workers. mahakrang-v2 on the other computer still draws the truck, the lab lockup, the old lab look and
 Google's map: carry these there, or a rebuild brings them back.
+The same day, also live-only: the cookies page names the map's services (cdnjs, OpenFreeMap; Google's map only as the
+fallback); from 900px the High Performance heroes' red is a soft diagonal fade (111deg, along the old cut, centred by
+`--hp-c`, moved right below 1200px so the serif title stays on solid red) with the photo's left edge masked in, in place
+of the clip-path cut; and the FastSetting chart's box is only as wide as the chart (`.hp-cell:has(> .hp-gal__it--fit)`).
 Since 22 Nov 2026 (branch `cards-broken-grid-2026-11-22`) from 768px the four cards are laid out like the story under
 them: the page's own margins, two large and two smaller photographs whose tops step (01 high, 02 low, 03 low, 04 high),
 each card's number as a huge numeral standing on its photo (it rises out of the photo's edge once, after the logo

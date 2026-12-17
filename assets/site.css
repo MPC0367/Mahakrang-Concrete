@@ -4263,10 +4263,14 @@ html.mk-intro-fast .mk-intro { opacity: 0; transition: opacity 180ms; }
 @media (min-width: 900px) {
   .hp-hero { min-height: clamp(380px, 34vw, 520px); }
   .hp-hero__photo { left: 34%; }
-  /* the red fades into the photo along the old diagonal (the owner, 17 Dec 2026: "make the red a fade") */
-  .hp-hero__panel { right: auto; width: 80%;
-    background: linear-gradient(100deg, #DC0C1A 0%, #CB0A16 44%, rgba(198,9,21,.95) 51%, rgba(188,8,20,.82) 58%, rgba(178,8,19,.6) 66%,
-      rgba(170,7,18,.36) 75%, rgba(164,7,18,.16) 85%, rgba(160,7,18,.05) 93%, rgba(160,7,18,0) 100%); }
+  /* the red fades into the photo along the old cut's diagonal, top right to bottom left (the owner, 17 Dec 2026: "make
+     the red a fade", then "a diagonal fade in the same direction like in the original image"). The band is centred on
+     the hero's middle (--hp-c of the gradient's length); below 1200px the serif title reaches further across, so the
+     band moves right and the words stay on solid red */
+  .hp-hero__panel { --hp-c: 50%; right: auto; width: 100%;
+    background: linear-gradient(111deg, #DC0C1A 0%, #CB0A16 calc(var(--hp-c) - 10%), rgba(198,9,21,.93) calc(var(--hp-c) - 7%),
+      rgba(188,8,20,.74) calc(var(--hp-c) - 4%), rgba(178,8,19,.5) calc(var(--hp-c) - 1%), rgba(170,7,18,.28) calc(var(--hp-c) + 2%),
+      rgba(164,7,18,.11) calc(var(--hp-c) + 5%), rgba(160,7,18,.03) calc(var(--hp-c) + 8%), rgba(160,7,18,0) calc(var(--hp-c) + 10%)); }
   .hp-hero__photo { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12%); mask-image: linear-gradient(to right, transparent 0, #000 12%); } /* no hard edge where the photo starts */
   .hp-hero__copy { max-width: min(40%, 560px); }
   .hp-hero__kick { font-size: 13px; }
@@ -4667,3 +4671,4 @@ html[lang="th"] body.lab-page .lab-fmats__h:not(:lang(en)) { font-size: 14px; }
 .pg-loc__near:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
 .pg-loc__km { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.1rem, 1rem + .5vw, 1.4rem); line-height: 1.35; color: var(--ink); max-width: 30ch; }
 .pg-loc__priv { font-size: 12.5px; line-height: 1.5; color: var(--grey); max-width: 40ch; }
+@media (min-width: 900px) and (max-width: 1199px) { .hp-hero__panel { --hp-c: 57%; } }
