@@ -74,7 +74,14 @@ from 900px each picture's number stands on its top edge with a red-square label 
 (Post-Tension a pinwheel as the home page's cards; the other two the client's film-beside-two arrangement, staggered).
 Every photograph was enhanced by Codex (image generation, told to keep each picture as it is: sharper, cleaner, no
 added or removed detail, text and numbers unchanged) and checked against its original by eye; the originals and the
-enhanced files are in the client's documents folder. The Thai is the client's (its unreadable parts in the layouts rebuilt from the readable ones);
+enhanced files are in the client's documents folder. A second round the same day, on the owner's screenshots:
+Codex again on Post-Tension's anchorages and the range page's Post-Tension and FastSetting rows (same scene, sharper,
+faces and the truck's lettering unchanged), and the range page's opening picture made to look less AI-generated (a
+real-looking precast yard; Codex also took out the title the client had burned into it, which the page draws itself).
+Every picture now comes in sizes up to its source's own width (sharp screens had been given 720px copies of pictures
+shown 540px wide), and each address carries `?v=` and the first 8 characters of its largest file's SHA-1, so a changed
+picture is fetched again. The two films' frame is exactly 9:16 at every width (FastSetting's logo and words had been
+cut off at the sides). The Thai is the client's (its unreadable parts in the layouts rebuilt from the readable ones);
 the English and the English lines under the Thai points are O2's. Styles "the High Performance Concrete pages" in
 `assets/site.css`; a line in each page's head sets `hp-js` only when motion is welcome, one at the end of `<main>` lets
 the hero settle as the logo opening lifts and the rest rise once in view. The pages were written from the Micropile
@@ -120,6 +127,11 @@ scroll on a computer or tablet, drop-down photos on phones), 04 the lab on stone
 whose photos open in `js/viewer.js`, 06 contact on ink. Photos pour into their frames and drift, numerals rise; section
 headings stay still; nothing moves under reduced motion. From 768px the cards' words are smaller (title 30-58px). Every
 word and photo is already on the site. Made here by hand, not in mahakrang-v2: add it there, or a rebuild drops it.
+Since 17 Dec 2026 (branch `high-performance-2026-12-17`) the team row on a computer can also be scrolled by hand (the
+owner: "should be able to scroll manually as well"): the drift moves the row's own scroll position from the home pages'
+inline script instead of a CSS transform, so a trackpad, shift+wheel, a mouse drag (a drag never opens a photo) or the
+arrow keys move it, it waits while the pointer is on the row and carries on from where it was left, and the copies at
+the end loop it both ways. Pause, focus, off screen and reduced motion stop it as before; phones keep their own swipe row.
 
 The previous site is kept at the tag `v1-previous-site`.
 

@@ -27,7 +27,7 @@
 <link rel="icon" href="/img/brand/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/kanit-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-sans-thai-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=1baa520bce">
+<link rel="stylesheet" href="/assets/site.css?v=44982fd2b1">
 <script>/* O2: the logo opening, 20 Nov 2026 (assets/site.css "the logo opening"). A fresh open or a reload only; the fill rises on the compositor (transforms), so it stays smooth while the page loads. */
 (function(){var d=document.documentElement,t0=Date.now(),done=false;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var n=performance.getEntriesByType('navigation')[0],k=n&&n.type;if(k==='back_forward')return;if(k!=='reload'&&document.referrer&&new URL(document.referrer).origin===location.origin)return;}catch(e){return}
 d.classList.add('mk-intro-on');
@@ -239,7 +239,21 @@ if(best!=cur&&bd>Math.abs(ctr(cur)-m)-24)best=cur;if(wide.matches){if(!hov&&best
 function sched(){if(!raf)raf=requestAnimationFrame(spot)}addEventListener('scroll',sched,{passive:true});addEventListener('resize',function(){line();sched()});
 if(window.ResizeObserver)new ResizeObserver(line).observe(list);if(pinQ.addEventListener)pinQ.addEventListener('change',function(){setPin();sched()});else if(pinQ.addListener)pinQ.addListener(function(){setPin();sched()});setPin();act(0);sched()}
 var ra=r.querySelector('[data-rail-auto]'),b=r.querySelector('[data-rail-pause]');if(ra)ra.addEventListener('click',function(e){var a=e.target.closest('[data-hm-twin]');if(!a)return;e.preventDefault();var o=ra.querySelectorAll('[data-viewer]')[+a.getAttribute('data-hm-twin')];if(o)o.click()});if(ra&&b){b.addEventListener('click',function(){var p=ra.classList.toggle('is-paused');b.setAttribute('aria-pressed',p?'true':'false');b.querySelector('span').textContent=b.getAttribute(p?'data-t-play':'data-t-pause');var u=b.querySelector('use');u.setAttribute('href',u.getAttribute('href').replace(/#\w+$/,p?'#play':'#pause'))});
-if(io)new IntersectionObserver(function(es){ra.classList.toggle('is-off',!es[0].isIntersecting)}).observe(ra)}})();</script></main>
+if(io)new IntersectionObserver(function(es){ra.classList.toggle('is-off',!es[0].isIntersecting)}).observe(ra);
+/* the row drifts by moving its own scroll position, so a person can scroll it as well: a trackpad, shift+wheel, a mouse drag or the arrow keys; the drift carries on from where they leave it, and the copies at the end make it loop (the owner, 17 Dec 2026) */
+var dq=matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'),dx=0,dl=0,hv=false,dg=null,mv=false;
+function hw(){var c=ra.querySelector('.hm-people__item--clone'),f=ra.querySelector('.hm-people__item');return c&&f?c.offsetLeft-f.offsetLeft:0}
+function sy(){var h=hw();if(h<=0||dg)return h;var L=ra.scrollLeft;if(Math.abs(L-dx)>1){if(L>=h)L-=h;else if(L<=0)L+=h;if(L!==ra.scrollLeft)ra.scrollLeft=L;dx=L}return h}
+function dt(t){requestAnimationFrame(dt);var s=dl?Math.min(t-dl,200):0;dl=t;if(!dq.matches)return;var h=sy();if(h<=0||hv||dg||ra.classList.contains('is-paused')||ra.classList.contains('is-off')||ra.contains(d.activeElement))return;dx+=h/64000*s;if(dx>=h)dx-=h;ra.scrollLeft=dx}
+requestAnimationFrame(dt);
+ra.addEventListener('mouseenter',function(){hv=true});ra.addEventListener('mouseleave',function(){hv=false});
+ra.addEventListener('scroll',sy,{passive:true});
+ra.addEventListener('dragstart',function(e){if(dq.matches)e.preventDefault()});
+ra.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0||!dq.matches)return;dg={x:e.clientX,s:ra.scrollLeft,id:e.pointerId};mv=false});
+ra.addEventListener('pointermove',function(e){if(!dg)return;var m=e.clientX-dg.x;if(!mv&&Math.abs(m)>6){mv=true;ra.classList.add('is-dragging');try{ra.setPointerCapture(dg.id)}catch(_){}}if(!mv)return;var h=hw(),s=dg.s-m;if(h>0){if(s<0){s+=h;dg.s+=h}else if(s>=h){s-=h;dg.s-=h}}ra.scrollLeft=s;dx=s});
+function du(){if(!dg)return;dg=null;ra.classList.remove('is-dragging');if(mv)setTimeout(function(){mv=false},0)}
+ra.addEventListener('pointerup',du);ra.addEventListener('pointercancel',du);
+ra.addEventListener('click',function(e){if(mv){e.preventDefault();e.stopPropagation()}},true)}})();</script></main>
 <footer class="ftr">
     <div class="ftr__in">
       <div class="ftr__brand">
