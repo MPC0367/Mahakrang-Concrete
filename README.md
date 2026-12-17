@@ -56,6 +56,21 @@ the line under the kicker forms letter by letter; lower down the stacked piles, 
 the photos drift with the scroll, the rest rises in; section headings and the calculator stay still. Styles "the
 Micropile page forms" in `assets/site.css`; a one-line script in each page's head (sets `mp-js` only when motion is
 welcome) and one at the end of `<main>`. Nothing moves under reduced motion or without scripts.
+Since 17 Dec 2026 (branch `high-performance-2026-12-17`) the second card of the `/concrete/` use rail is High
+Performance Concrete (red; Easy Concrete's card left the rail, its page and catalogue row stay) and leads to four pages
+built from Mahakrang's Drive folder "Concrete -High performance concrete" (layouts, photographs, two films and words
+sent through the owner; originals in the client's documents folder, never here; their note: the layouts set the
+arrangement, the mood and tone follow this site): `/concrete/high-performance/` (the range: hero, title block, three
+product rows), `/concrete/post-tension/`, `/concrete/steel-fiber/` and `/concrete/fast-setting/` (FastSetting 24H, which
+replaced the sample-data Fast Setting page at the same address), each with English. Every product page: red slanted
+panel beside the photograph (a red wash on phones), the title with its Thai line and the client's paragraph, call and
+calculator buttons, four points, "ภาพรายละเอียดและการใช้งาน" (four photos, or the client's film beside two photos;
+films H.264 720p in `media/high-performance/`, load only on play; photos open in the viewer), "เหมาะสำหรับงาน" and a
+link back to the range. The Thai is the client's (its unreadable parts in the layouts rebuilt from the readable ones);
+the English and the English lines under the Thai points are O2's. Styles "the High Performance Concrete pages" in
+`assets/site.css`; a line in each page's head sets `hp-js` only when motion is welcome, one at the end of `<main>` lets
+the hero settle as the logo opening lifts and the rest rise once in view. The pages were written from the Micropile
+page's shell. Made here by hand, not in mahakrang-v2: add them there, or a rebuild drops them.
 Since 22 Nov 2026 (branch `cards-broken-grid-2026-11-22`) from 768px the four cards are laid out like the story under
 them: the page's own margins, two large and two smaller photographs whose tops step (01 high, 02 low, 03 low, 04 high),
 each card's number as a huge numeral standing on its photo (it rises out of the photo's edge once, after the logo
