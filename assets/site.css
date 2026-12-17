@@ -4263,8 +4263,11 @@ html.mk-intro-fast .mk-intro { opacity: 0; transition: opacity 180ms; }
 @media (min-width: 900px) {
   .hp-hero { min-height: clamp(380px, 34vw, 520px); }
   .hp-hero__photo { left: 34%; }
-  .hp-hero__panel { right: auto; width: 54%; background: linear-gradient(118deg, #DC0C1A 0%, #C90914 46%, #9A0712 100%);
-    clip-path: polygon(0 0, 100% 0, 76% 100%, 0 100%); }
+  /* the red fades into the photo along the old diagonal (the owner, 17 Dec 2026: "make the red a fade") */
+  .hp-hero__panel { right: auto; width: 80%;
+    background: linear-gradient(100deg, #DC0C1A 0%, #CB0A16 44%, rgba(198,9,21,.95) 51%, rgba(188,8,20,.82) 58%, rgba(178,8,19,.6) 66%,
+      rgba(170,7,18,.36) 75%, rgba(164,7,18,.16) 85%, rgba(160,7,18,.05) 93%, rgba(160,7,18,0) 100%); }
+  .hp-hero__photo { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12%); mask-image: linear-gradient(to right, transparent 0, #000 12%); } /* no hard edge where the photo starts */
   .hp-hero__copy { max-width: min(40%, 560px); }
   .hp-hero__kick { font-size: 13px; }
   .hp-hero__t { font-size: clamp(40px, 4.3vw, 66px); }
@@ -4376,6 +4379,9 @@ html.mk-intro-fast .mk-intro { opacity: 0; transition: opacity 180ms; }
   .hp-gal__grid--film .hp-cell:nth-child(2) { grid-column: 2; grid-row: 1; width: 86%; justify-self: end; margin-top: var(--step); }
   .hp-gal__grid--film .hp-cell:nth-child(3) { grid-column: 2; grid-row: 2; width: 94%; justify-self: start; }
   .hp-gal__grid--film .hp-cell:not(.hp-cell--film) .hp-gal__it { position: relative; inset: auto; height: var(--ph); }
+  /* a picture shown whole (the FastSetting chart) is only as wide as itself plus a little ground, never a wide black box
+     (the owner, 17 Dec 2026: "too much dead black container space in full screen") */
+  .hp-gal__grid--film .hp-cell:has(> .hp-gal__it--fit) { width: min(94%, calc(var(--ph) * 1.16)); } /* its number and label follow it */
 }
 
 /* suitable for */
