@@ -4694,6 +4694,11 @@ html[lang="th"] body.lab-page .lab-fmats__h:not(:lang(en)) { font-size: 14px; }
 .hm-ed__ch--six .hm-ed__ways { margin-top: clamp(28px, 3vw, 40px); }
 .hm-ed__ch--six .hm-ed__wayl { display: flex; flex-wrap: wrap; gap: 14px 28px; }
 .hm-ed__ch--six .hm-ed__way { flex: 1 1 auto; }
+/* from 600px their other three ways sit in one row of three, as their picture shows */
+@media (min-width: 600px) {
+  .hm-ed__ch--six .hm-ed__wayl { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); gap: 0 clamp(14px, 1.6vw, 24px); }
+  .hm-ed__ch--six .hm-ed__wayv { font-size: 15px; }
+}
 /* Thai is never letter-spaced (the labels above the address and the other ways were) */
 .hm-ed__addrk:lang(th), .hm-ed__waysk:lang(th), .hm-ed__wayk:lang(th) { letter-spacing: 0; font-size: 14px; }
 @media (min-width: 1100px) {
