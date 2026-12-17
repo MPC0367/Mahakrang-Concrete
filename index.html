@@ -174,7 +174,7 @@ if(lifted())requestAnimationFrame(function(){requestAnimationFrame(start)});else
   <section class="hm-ed__ch hm-ed__ch--white hm-ed__ch--five" aria-labelledby="hm-ed-5">
     <div class="hm-ed__in">
       <div class="hm-ed__head" data-rv><span class="hm-ed__rule" aria-hidden="true"></span></div>
-      <figure class="hm-ed__crew" data-rv><picture><source data-pic="pic.home-crew" type="image/webp" srcset="/media/home/crew-w480.webp?v=8f6877cc 480w, /media/home/crew-w960.webp?v=8f6877cc 960w" sizes="(min-width: 1100px) 320px, 240px"><img data-pic="pic.home-crew" data-cms-alt="home.023" src="/media/home/crew-w960.jpg?v=8f6877cc" alt="ภาพวาดทีมงานมหาแกร่งในเสื้อแดง MHK สวมหมวกนิรภัย ยิ้มและชูนิ้วโป้ง" width="960" height="1038" loading="lazy" decoding="async"></picture></figure>
+      <figure class="hm-ed__crew" data-rv><picture><source data-pic="pic.home-crew" type="image/webp" srcset="/media/home/crew-w480.webp?v=8f889a7f 480w, /media/home/crew-w960.webp?v=8f889a7f 960w" sizes="(min-width: 1100px) 320px, 240px"><img data-pic="pic.home-crew" data-cms-alt="home.023" src="/media/home/crew-w960.jpg?v=8f889a7f" alt="ภาพวาดทีมงานมหาแกร่งในเสื้อแดง MHK สวมหมวกนิรภัย ยิ้มและชูนิ้วโป้ง" width="960" height="1038" loading="lazy" decoding="async"></picture></figure>
       <div class="hm-ed__copy hm-ed__copy--five" data-rv>
         <h2 data-cms="home.070" class="hm-ed__title" id="hm-ed-5">เหล่าคนแกร่ง</h2>
         <p data-cms="home.071" class="hm-ed__body">เบื้องหลังความสำเร็จ คือทีมงานที่ทำงานด้วยใจ</p>
@@ -239,11 +239,11 @@ function sched(){if(!raf)raf=requestAnimationFrame(spot)}addEventListener('scrol
 if(window.ResizeObserver)new ResizeObserver(line).observe(list);if(pinQ.addEventListener)pinQ.addEventListener('change',function(){setPin();sched()});else if(pinQ.addListener)pinQ.addListener(function(){setPin();sched()});setPin();act(0);sched()}
 var ra=r.querySelector('[data-rail-auto]'),b=r.querySelector('[data-rail-pause]');if(ra)ra.addEventListener('click',function(e){var a=e.target.closest('[data-hm-twin]');if(!a)return;e.preventDefault();var o=ra.querySelectorAll('[data-viewer]')[+a.getAttribute('data-hm-twin')];if(o)o.click()});if(ra&&b){b.addEventListener('click',function(){var p=ra.classList.toggle('is-paused');b.setAttribute('aria-pressed',p?'true':'false');b.querySelector('span').textContent=b.getAttribute(p?'data-t-play':'data-t-pause');var u=b.querySelector('use');u.setAttribute('href',u.getAttribute('href').replace(/#\w+$/,p?'#play':'#pause'))});
 if(io)new IntersectionObserver(function(es){ra.classList.toggle('is-off',!es[0].isIntersecting)}).observe(ra);
-/* the row drifts by moving its own scroll position, so a person can scroll it as well: a trackpad, shift+wheel, a mouse drag or the arrow keys; the drift carries on from where they leave it, and the copies at the end make it loop (the owner, 17 Dec 2026) */
+/* the row drifts by moving its own scroll position, so a person can scroll it as well: a trackpad, shift+wheel, a mouse drag or the arrow keys; the drift carries on from where they leave it, and the copies at the end make it loop (the owner, 17 Dec 2026); its pace is one photograph every 14 s, however many there are (the owner: "make the scroll on this page slower") */
 var dq=matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'),dx=0,dl=0,hv=false,dg=null,mv=false;
 function hw(){var c=ra.querySelector('.hm-people__item--clone'),f=ra.querySelector('.hm-people__item');return c&&f?c.offsetLeft-f.offsetLeft:0}
 function sy(){var h=hw();if(h<=0||dg)return h;var L=ra.scrollLeft;if(Math.abs(L-dx)>1){if(L>=h)L-=h;else if(L<=0)L+=h;if(L!==ra.scrollLeft)ra.scrollLeft=L;dx=L}return h}
-function dt(t){requestAnimationFrame(dt);var s=dl?Math.min(t-dl,200):0;dl=t;if(!dq.matches)return;var h=sy();if(h<=0||hv||dg||ra.classList.contains('is-paused')||ra.classList.contains('is-off')||ra.contains(d.activeElement))return;dx+=h/64000*s;if(dx>=h)dx-=h;ra.scrollLeft=dx}
+function dt(t){requestAnimationFrame(dt);var s=dl?Math.min(t-dl,200):0;dl=t;if(!dq.matches)return;var h=sy();if(h<=0||hv||dg||ra.classList.contains('is-paused')||ra.classList.contains('is-off')||ra.contains(d.activeElement))return;dx+=h/ra.querySelectorAll(".hm-people__item:not(.hm-people__item--clone)").length/14000*s;if(dx>=h)dx-=h;ra.scrollLeft=dx}
 requestAnimationFrame(dt);
 ra.addEventListener('mouseenter',function(){hv=true});ra.addEventListener('mouseleave',function(){hv=false});
 ra.addEventListener('scroll',sy,{passive:true});
